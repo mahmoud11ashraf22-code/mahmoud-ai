@@ -76,6 +76,12 @@ const I18N = {
 const t = k => (I18N[S.lang] && I18N[S.lang][k]) || I18N.ar[k] || k;
 
 /* ---------------- markdown (compact, safe) ---------------- */
+function cleanTitle(s) {
+  if (!s) return '';
+  const d = document.createElement('textarea');
+  d.innerHTML = String(s).replace(/<[^>]*>/g, '');
+  return (d.value || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+}
 function esc(s) { return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
 function inline(s) {
   return s
