@@ -229,7 +229,8 @@ async function send() {
 
   let extra = '';
   if (State.attachments.length) {
-    extra = State.attachments.map(a => '[ملف: ' + a.name + ']\n' + a.text).join('\n\n');
+    const nudge = S.lang === 'ar' ? '(رد بالعربي المصري حتى لو الملف بالإنجليزي)\n\n' : '(Reply in English)\n\n';
+    extra = nudge + State.attachments.map(a => '[ملف: ' + a.name + ']\n' + a.text).join('\n\n');
   }
   const userMsg = { id: uid('m'), role: 'user', content: text + (State.attachments.length ? '\n\n📎 ' + State.attachments.map(a => a.name).join('، ') : ''), ts: Date.now() };
   chat.messages.push(userMsg);
@@ -338,6 +339,8 @@ async function handleFiles(files) {
     if (f.size > 12 * 1024 * 1024) { toast(S.lang === 'ar' ? 'الملف أكبر من ١٢ ميجا' : 'File over 12MB'); continue; }
     try {
       const parsed = await parseFile(f);
+      parsed.size = f.size;
+      if (State.attachments.some(a => a.name === parsed.name && a.size === parsed.size)) continue;
       State.attachments.push(parsed);
       toast(t('fileRead') + ': ' + f.name);
     } catch (e) { toast(t('fileUnsupported')); }
