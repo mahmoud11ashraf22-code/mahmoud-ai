@@ -277,8 +277,11 @@ async function streamAnswer(chat, messages) {
   } catch (e) {
     botMsg.content = '';
     if (e.name === 'AbortError') {
-      botMsg.content = acc ? acc + '\n\n_(اتوقف)_' : '_(اتوقف)_';
+      botMsg.content = acc ? acc + '\n\n— ' + (S.lang === 'ar' ? 'اتوقف' : 'stopped') : (S.lang === 'ar' ? '— اتوقف' : '— stopped');
       botMsg.stopped = true;
+    } else if (e.code === 'quota') {
+      botMsg.error = true;
+      botMsg.content = '⏳ الحد المجاني اليومي للذكاء الاصطناعي خلص. هيرجع يشتغل تلقائي بعد الساعة ٢ بالليل بتوقيت القاهرة.';
     } else if (e.code === 'rate_limit') {
       botMsg.error = true;
       botMsg.content = '⏳ ' + t('rateLimited') + ' ' + (e.retryAfter || 60) + ' ' + t('seconds') + '.';
