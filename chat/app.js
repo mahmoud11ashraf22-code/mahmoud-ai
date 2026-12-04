@@ -124,9 +124,10 @@ function scrollBottom(smooth) {
 /* ---------------- messages render ---------------- */
 function renderMessages() {
   const c = currentChat(); const w = wrap(); w.innerHTML = '';
+  w.classList.remove('empty');
   if (!c) return;
   $('#chatTitle').textContent = c.title || t('newChatTitle');
-  if (!c.messages.length) { w.appendChild(heroEl()); return; }
+  if (!c.messages.length) { w.classList.add('empty'); w.appendChild(heroEl()); return; }
   c.messages.forEach(m => w.appendChild(msgEl(m, c)));
   scrollBottom();
 }
@@ -167,7 +168,7 @@ function msgEl(m, chat) {
       if (!x || !x.url) return;
       const a = document.createElement('a');
       a.href = x.url; a.target = '_blank'; a.rel = 'noopener';
-      a.textContent = x.title || x.url.replace(/^https?:\/\//, '').slice(0, 40);
+      a.textContent = cleanTitle(x.title) || x.url.replace(/^https?:\/\//, '').slice(0, 40);
       s.appendChild(a);
     });
     el.querySelector('.body').appendChild(s);
