@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b14">
+<title>محمود AI · بوت ذكي مجاني على تيليجرام</title>
+<meta name="description" content="محمود AI: بوت تيليجرام بيجاوب على أي سؤال بالعربي بمصادر، مجاني بالكامل، ومعاه شات في المتصفح.">
+<meta property="og:title" content="محمود AI · بوت ذكي مجاني">
+<meta property="og:description" content="اسأل أي حاجة على تيليجرام. مجاني، بالعربي، وبمصادر.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<style>
+:root{
+  --bg:#070a12;--text:#f1f3fa;--muted:#98a1b8;--brand:#7c5cff;--brand2:#22d3ee;--gold:#f5b544;
+  --stroke:rgba(255,255,255,.09);--panel:rgba(255,255,255,.045);--card:rgba(255,255,255,.055);
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Cairo",system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;line-height:1.75
+}
+a{color:inherit;text-decoration:none}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(760px 520px at 78% -10%, rgba(124,92,255,.30), transparent 62%),
+    radial-gradient(680px 460px at 8% 4%, rgba(34,211,238,.16), transparent 60%),
+    radial-gradient(600px 420px at 50% 108%, rgba(245,181,68,.13), transparent 60%);
+}
+.bg::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.028) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.028) 1px,transparent 1px);
+  background-size:64px 64px;mask-image:radial-gradient(circle at 50% 20%,#000 30%,transparent 78%)
+}
+.page{position:relative;z-index:1;max-width:1080px;margin:0 auto;padding:0 18px}
+header{display:flex;align-items:center;gap:10px;padding:20px 0}
+.logo{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;font-size:21px;
+  background:linear-gradient(135deg,var(--brand),#3b28c9);box-shadow:0 12px 30px rgba(124,92,255,.45)}
+header b{font-size:16px}
+header .tag{font-size:10.5px;color:var(--brand2);border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.1);padding:3px 9px;border-radius:20px}
+header .sp{flex:1}
+header .top-link{font-size:12.5px;color:var(--muted);border:1px solid var(--stroke);padding:8px 13px;border-radius:11px;background:var(--panel)}
+header .top-link:hover{color:var(--text);border-color:rgba(124,92,255,.5)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:38px;align-items:center;padding:34px 0 20px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:#c9bcff;background:rgba(124,92,255,.14);
+  border:1px solid rgba(124,92,255,.4);padding:6px 13px;border-radius:20px}
+.hero h1{font-size:clamp(30px,5vw,48px);line-height:1.25;margin:16px 0 12px;font-weight:900;letter-spacing:-.5px}
+.hero h1 .g{background:linear-gradient(120deg,#a48bff,#22d3ee 60%,#f5b544);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);font-size:15px;margin:0 0 22px;max-width:460px}
+.cta{display:flex;gap:10px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 20px;border-radius:14px;font-weight:800;font-size:14px;transition:.18s;border:1px solid transparent}
+.btn.p{background:linear-gradient(135deg,var(--brand),#3b28c9);color:#fff;box-shadow:0 16px 36px rgba(124,92,255,.38)}
+.btn.p:hover{transform:translateY(-2px);box-shadow:0 20px 44px rgba(124,92,255,.5)}
+.btn.s{background:var(--panel);border-color:var(--stroke);color:var(--text)}
+.btn.s:hover{border-color:rgba(34,211,238,.5);transform:translateY(-2px)}
+.under{display:flex;gap:16px;margin-top:18px;flex-wrap:wrap;font-size:11.5px;color:var(--muted)}
+.under span{display:flex;align-items:center;gap:6px}
+.dot{width:6px;height:6px;border-radius:50%;background:#38d39f;box-shadow:0 0 0 4px rgba(56,211,159,.15)}
+
+/* phone mock */
+.mock{position:relative;perspective:1200px}
+.phone{background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid var(--stroke);
+  border-radius:30px;padding:14px;box-shadow:0 40px 90px rgba(0,0,0,.55);transform:rotate(-1.4deg);backdrop-filter:blur(10px)}
+.phone .bar{display:flex;align-items:center;gap:9px;padding:4px 6px 12px;border-bottom:1px solid var(--stroke);margin-bottom:12px}
+.phone .av{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-size:17px;background:linear-gradient(135deg,var(--brand),#3b28c9)}
+.phone .nm{font-size:12.5px;font-weight:700;line-height:1.3}
+.phone .st{font-size:10px;color:#38d39f}
+.chat{display:flex;flex-direction:column;gap:9px;min-height:296px}
+.bub{max-width:88%;padding:10px 13px;border-radius:14px;font-size:12.5px;line-height:1.8;animation:in .5s ease both}
+.bub.u{align-self:flex-start;background:linear-gradient(135deg,#7c5cff,#4b2ee0);color:#fff;border-bottom-right-radius:5px}
+.bub.b{align-self:flex-end;background:rgba(255,255,255,.07);border:1px solid var(--stroke);border-bottom-left-radius:5px}
+.bub .src{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.bub .src i{font-style:normal;font-size:9.5px;color:var(--brand2);border:1px solid var(--stroke);padding:2px 7px;border-radius:7px}
+.bub.typing{align-self:flex-end;display:flex;gap:4px;align-items:center}
+.bub.typing i{width:6px;height:6px;border-radius:50%;background:var(--muted);animation:blink 1.3s infinite}
+.bub.typing i:nth-child(2){animation-delay:.2s}.bub.typing i:nth-child(3){animation-delay:.4s}
+@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1;transform:translateY(-2px)}}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* sections */
+section{padding:46px 0}
+h2{font-size:clamp(22px,3.4vw,31px);margin:0 0 8px;font-weight:900;letter-spacing:-.3px}
+.lead{color:var(--muted);font-size:14px;margin:0 0 26px;max-width:560px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{background:var(--card);border:1px solid var(--stroke);border-radius:20px;padding:18px;transition:.2s;position:relative;overflow:hidden}
+.card:hover{transform:translateY(-3px);border-color:rgba(124,92,255,.45);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.card .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:19px;margin-bottom:11px;
+  background:rgba(124,92,255,.15);border:1px solid rgba(124,92,255,.3)}
+.card h3{font-size:14.5px;margin:0 0 6px;font-weight:800}
+.card p{font-size:12.5px;color:var(--muted);margin:0}
+.card.wide{grid-column:span 2}
+
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;counter-reset:s}
+.step{background:var(--panel);border:1px solid var(--stroke);border-radius:18px;padding:16px 16px 14px;position:relative}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:-12px;inset-inline-start:16px;width:26px;height:26px;border-radius:9px;
+  display:grid;place-items:center;font-size:12.5px;font-weight:800;background:linear-gradient(135deg,var(--brand),#3b28c9);color:#fff}
+.step b{display:block;font-size:13.5px;margin:8px 0 4px}
+.step span{font-size:12px;color:var(--muted)}
+
+.promo{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center;background:
+  linear-gradient(135deg,rgba(124,92,255,.16),rgba(34,211,238,.09));border:1px solid var(--stroke);border-radius:24px;padding:26px}
+.promo h2{margin-bottom:6px}
+.promo ul{margin:10px 0 18px;padding-inline-start:18px;color:var(--muted);font-size:13px}
+.promo li{margin:5px 0}
+.mini{display:flex;flex-direction:column;gap:7px}
+.mini .r{display:flex;gap:8px;align-items:center;font-size:11.5px;background:rgba(0,0,0,.28);border:1px solid var(--stroke);border-radius:11px;padding:8px 10px;color:var(--muted)}
+.mini .r b{color:var(--text);font-weight:700}
+
+footer{border-top:1px solid var(--stroke);margin-top:30px;padding:22px 0 40px;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+footer a{color:var(--brand2)}
+.reveal{opacity:0;transform:translateY(14px);transition:.6s cubic-bezier(.2,.7,.3,1)}
+.reveal.in{opacity:1;transform:none}
+
+@media (max-width:880px){
+  .hero{grid-template-columns:1fr;gap:26px;padding-top:12px}
+  .grid{grid-template-columns:1fr 1fr}
+  .card.wide{grid-column:span 2}
+  .steps{grid-template-columns:1fr}
+  .promo{grid-template-columns:1fr;padding:20px}
+  .phone{transform:none}
+  header .top-link{display:none}
+}
+@media (max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .card.wide{grid-column:span 1}
+  .hero h1{font-size:29px}
+  .cta .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="page">
+
+  <header>
+    <div class="logo">✦</div>
+    <div>
+      <b>محمود AI</b>
+      <div class="tag">مجاني بالكامل</div>
+    </div>
+    <div class="sp"></div>
+    <a class="top-link" href="chat/">افتح الشات في المتصفح</a>
+  </header>
+
+  <!-- hero -->
+  <div class="hero">
+    <div>
+      <span class="eyebrow"><span class="dot"></span> شغال ٢٤ ساعة على تيليجرام</span>
+      <h1>اسأل أي حاجة.<br><span class="g">محمود AI</span> بيجاوبك.</h1>
+      <p>بوت ذكي على تيليجرام بيجاوب بالعربي المصري، بيدوّر في الإنترنت وبيجيبلك المصادر، وبيفتكر سياق الكلام. من غير حساب، من غير كارت، ومن غير أي تعقيد.</p>
+      <div class="cta">
+        <a class="btn p" href="https://t.me/mahmoud_ask_ai_bot" target="_blank" rel="noopener">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 18.7 19c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.4-5 9.1-8.2c.4-.4-.1-.6-.6-.2L6.4 12.9 1.6 11.4c-1-.3-1-1 .2-1.5l18.6-7.2c.9-.3 1.6.2 1.5 1.6z"/></svg>
+          افتح البوت على تيليجرام
+        </a>
+        <a class="btn s" href="chat/">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 15a2 2 0 0 1-2 2H8l-4 4V5a2 2 0 0 1 2-2h13a2 2 0 0 1 2 2z"/></svg>
+          جرّب الشات في المتصفح
+        </a>
+      </div>
+      <div class="under">
+        <span><span class="dot"></span> بدون تسجيل</span>
+        <span>⚡ رد في ثواني</span>
+        <span>🔎 مصادر مع الإجابة</span>
+      </div>
+    </div>
+
+    <!-- phone mock -->
+    <div class="mock">
+      <div class="phone">
+        <div class="bar">
+          <div class="av">✦</div>
+          <div>
+            <div class="nm">محمود AI</div>
+            <div class="st">متصل · بيرد فورًا</div>
+          </div>
+        </div>
+        <div class="chat" id="chatMock">
+          <div class="bub u">ايه أسرع طريقة أذاكر بيها قبل الامتحان بأسبوع؟</div>
+          <div class="bub b">
+            <b>خطة ٧ أيام:</b><br>
+            ١. قسّم المنهج على الأيام، الأصعب الأول.<br>
+            ٢. مذاكرة ٢٥ دقيقة + ٥ راحة.<br>
+            ٣. امتحن نفسك كل يوم على اللي خلصته.<br>
+            ٤. آخر يومين مراجعة وأسئلة قديمة.
+            <div class="src"><i>مصدر</i><i>خطة مذاكرة</i></div>
+          </div>
+          <div class="bub typing"><i></i><i></i><i></i></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- features -->
+  <section class="reveal">
+    <h2>بيعمل ايه؟</h2>
+    <p class="lead">كل حاجة محتاجها من مساعد ذكي، في مكان واحد، ومجاني.</p>
+    <div class="grid">
+      <div class="card"><div class="ic">🔎</div><h3>بيدوّر ويجيب مصادر</h3><p>مش بيرمي كلام وخلاص. بيدوّر في الإنترنت وبيحطلك لينكات تقدر تراجعها.</p></div>
+      <div class="card"><div class="ic">🇪🇬</div><h3>بيفهم العربي المصري</h3><p>اكتب عامية أو بأخطاء إملائية، هو بيفهم عليك ويرد بلغتك.</p></div>
+      <div class="card"><div class="ic">🧠</div><h3>فاكر سياق الكلام</h3><p>تقدر تسأله "وده ليه؟" وهو مكمل معاك على نفس الموضوع.</p></div>
+      <div class="card"><div class="ic">🎙️</div><h3>رسايل صوتية</h3><p>ابعتله فويس وهو يسمع ويرد عليك كتابة.</p></div>
+      <div class="card"><div class="ic">🖼️</div><h3>صور وملفات</h3><p>ابعتله صورة أو سؤال فيه تفاصيل، وهو يحاول يفهمها ويشرح.</p></div>
+      <div class="card"><div class="ic">💸</div><h3>مجاني من غير كارت</h3><p>مفيش اشتراك ولا بيانات دفع. افتح وابعت سؤالك.</p></div>
+    </div>
+  </section>
+
+  <!-- how -->
+  <section class="reveal">
+    <h2>إزاي تبدأ؟</h2>
+    <p class="lead">تلات خطوات وبس.</p>
+    <div class="steps">
+      <div class="step"><b>افتح البوت</b><span>دوس على اللينك وافتح محادثة مع <b style="color:var(--text)">@mahmoud_ask_ai_bot</b>.</span></div>
+      <div class="step"><b>اكتب سؤالك</b><span>أي حاجة: مذاكرة، طبخ، سفر، كود، أو حتى فكرة مشروع.</span></div>
+      <div class="step"><b>خد الإجابة</b><span>رد منظم بالعربي، ومصادر لو السؤال محتاج بحث.</span></div>
+    </div>
+  </section>
+
+  <!-- web app promo -->
+  <section class="reveal">
+    <div class="promo">
+      <div>
+        <h2>ونسخة ويب كمان 🚀</h2>
+        <p class="lead" style="margin-bottom:0">نفس الذكاء، في شات كامل في المتصفح على موبايلك أو لابتوبك.</p>
+        <ul>
+          <li>محادثات محفوظة وبحث فيها</li>
+          <li>مشاريع منفصلة لكل موضوع</li>
+          <li>ارفع PDF أو Excel واقرأ منه</li>
+          <li>وضع صوتي ووضع وكيل بخطوات</li>
+          <li>ليلي ونهاري، عربي وإنجليزي</li>
+        </ul>
+        <a class="btn p" href="chat/">افتح الشات</a>
+      </div>
+      <div class="mini">
+        <div class="r"><b>انت:</b> لخصلي الملف ده في ٥ نقط</div>
+        <div class="r"><b>محمود AI:</b> تمام، قريت الملف. أهم ٥ نقط: …</div>
+        <div class="r"><b>انت:</b> اعمل خطة مذاكرة من اللي فيه</div>
+        <div class="r"><b>محمود AI:</b> خطة ٧ أيام: اليوم ١ … اليوم ٢ …</div>
+        <div class="r"><b>وضع الوكيل:</b> خطوة ١ ✓ · خطوة ٢ ✓ · خطوة ٣ محتاجة موافقتك</div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div>محمود AI · معمول بواسطة محمود أشرف</div>
+    <div><a href="https://t.me/mahmoud_ask_ai_bot" target="_blank" rel="noopener">تيليجرام</a> · <a href="chat/">الشات</a></div>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  // cycle the typing bubble so the mock feels alive
+  var chat = document.getElementById('chatMock');
+  var typing = chat && chat.querySelector('.typing');
+  if (typing) {
+    setInterval(function(){
+      typing.style.display = typing.style.display === 'none' ? 'flex' : 'none';
+    }, 2600);
+  }
+})();
+</script>
+</body>
+</html>
