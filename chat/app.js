@@ -150,6 +150,15 @@ function heroEl() {
   return d;
 }
 
+
+const JUNK = ['amazon.', 'reddit.com', 'pinterest.', 'quora.com', 'facebook.com', 'x.com', 'twitter.com',
+  'youtube.com', 'tiktok.com', 'ebay.', 'aliexpress.', 'temu.', 'instagram.com', 'linkedin.com'];
+function goodSources(list) {
+  return (list || []).filter(x => x && x.url && /^https?:/.test(x.url))
+    .filter(x => !JUNK.some(j => x.url.toLowerCase().includes(j)))
+    .slice(0, 3);
+}
+
 function msgEl(m, chat) {
   const el = document.createElement('div');
   el.className = 'msg ' + (m.role === 'user' ? 'me' : 'bot');
@@ -164,7 +173,7 @@ function msgEl(m, chat) {
   else bubble.innerHTML = md(m.content) + (m.streaming ? '<span class="caret"></span>' : '');
   if (m.sources && m.sources.length) {
     const s = document.createElement('div'); s.className = 'srcs';
-    m.sources.slice(0, 5).forEach(x => {
+    goodSources(m.sources).forEach(x => {
       if (!x || !x.url) return;
       const a = document.createElement('a');
       a.href = x.url; a.target = '_blank'; a.rel = 'noopener';
