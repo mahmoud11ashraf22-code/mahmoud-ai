@@ -60,7 +60,7 @@ function withSugg(messages, lang, addInstr) {
   const m = messages.map(x => ({ role: x.role, content: x.content }));
   const instr = lang === 'en'
     ? '\n\n(End with one line: ' + SUGG_TAG + ' q1 | q2 | q3 — three very short follow-up questions.)'
-    : '\n\n(في الآخر اكتب سطر: ' + SUGG_TAG + ' سؤال1 | سؤال2 | سؤال3 — تلات أسئلة متابعة قصيرة.)';
+    : '\n\n(متبدأش الإجابة بإعادة السؤال. في الآخر اكتب سطر: ' + SUGG_TAG + ' سؤال1 | سؤال2 | سؤال3)';
   const last = m[m.length - 1];
   if (addInstr !== false && last && last.role === 'user' && last.content.length < 560) last.content = last.content + instr;
   return m;
