@@ -149,7 +149,7 @@ async function ask({ messages, lang, search, onDelta, signal }) {
       return out;
     } catch (e) {
       if (e.name === 'AbortError') throw e;
-      lastErr = e;
+      if (e.code === 'quota' || !lastErr || lastErr.code !== 'quota') lastErr = e;
       if (e.code === 'rate_limit' || e.code === 'busy' || e.code === 'http' || e.code === 'quota') {
         if (which === 'pri') continue;               // try the fallback once
         if (which === 'fb' && !ENGINE.primaryOK) break;
